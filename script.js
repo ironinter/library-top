@@ -37,7 +37,6 @@ function displayBook(book) {
   Title: ${book.title} 
   Author: ${book.author} 
   Pages: ${book.pages} 
-  Read: ${book.read}
   `;
 
   // Adding read toggle button
