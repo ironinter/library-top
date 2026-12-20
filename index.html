@@ -5,8 +5,32 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Document</title>
     <script src="script.js" defer></script>
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    
+    <header>
+        <h1>Library: The Odin Project</h1>
+
+        <!-- Dialog Buttom -->
+        <button class="add-book">Add Book</button>
+        
+        <!-- Form enclosed in a dialog -->
+        <dialog id="quizDialog">
+            <form id="quiz" method="dialog">
+                <label>Title: <input type="text" name="title" required></label> <br>
+                <label>Author: <input type="text" name="author" required></label> <br>
+                <label>Pages: <input type="number" name="pages" required></label> <br>
+                <label>Read: <input type="checkbox" name="read"></label> <br>
+
+                <button class="form-submit" type="submit">Submit</button>
+                <button type="button" id="cancelBtn">Cancel</button>
+            </form>
+        </dialog>       
+
+    </header>
+
+    <main>
+        
+    </main>
 </body>
 </html>
