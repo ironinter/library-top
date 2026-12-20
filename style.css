@@ -62,4 +62,5 @@ main button {
     color: rgb(255, 255, 168);
     margin: 5px;
     width: 8vw;
+    cursor: pointer;
 }
