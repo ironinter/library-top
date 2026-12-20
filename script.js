@@ -21,8 +21,11 @@ const main = document.querySelector("main");
 
 function displayBook(book) {
   let bookContainer = document.createElement("div");
+  bookContainer.dataset.deleting = `${book.UUID}`;
+
   let description = document.createElement("div");
   let delBtn = document.createElement("button"); // To be used with removeBook() function
+  delBtn.classList.add("delete-book");
   delBtn.textContent = "Delete";
   
   description.style.whiteSpace = "pre-line"; // Makes the browser css respect line breaks in the template literal
@@ -30,7 +33,7 @@ function displayBook(book) {
   Title: ${book.title} 
   Author: ${book.author} 
   Pages: ${book.pages} 
-  Read: ${book.read} 
+  Read: ${book.read}; 
   `;
 
   bookContainer.appendChild(description);
@@ -44,7 +47,6 @@ function listBooks(arr) {
     displayBook(book);
   });
 }
-
 
 
 // Add functionality to the DOM button for adding new books
@@ -62,8 +64,8 @@ form.addEventListener("click", e => {
     if (data in myLibrary) return;
     
     // Adding the new form's data to the list of books (myLibrary)
-    myLibrary.push(new Books(data.title, data.author, data.pages, form.elements.read.checked));
-    console.log(myLibrary);
+    myLibrary.push(new Books(data.title, data.author, data.pages, (!form.elements.read.checked)?false:true));
+    console.table(myLibrary);
 
     // Display the new book
     displayBook(data);
@@ -72,6 +74,9 @@ form.addEventListener("click", e => {
     dialog.close();
   }
 });
+
+
+// Deleting a book using its button
 
 
 listBooks(myLibrary);

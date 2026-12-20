@@ -32,4 +32,16 @@ dialog {
 main {
     display: flex;
     gap: 4vw;
+    flex-wrap: wrap;
+}
+
+main > * {
+    background-color: rgb(255, 255, 168);
+    margin: 5vh 0;
+    padding: 3vh 1.5vw;
+    border: 5px solid white;
+    border-radius: 8px;
+    font-weight: bold;
+    color: rgb(0, 0, 97);
+
 }
