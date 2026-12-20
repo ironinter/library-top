@@ -6,7 +6,11 @@ function Books(title, author, pages, read) {
   this.author = author;
   this.pages = pages;
   this.read = read;
-  this.UUID = crypto.randomUUID();
+  this.UUID = crypto.randomUUID();  
+}
+// To toggle read status
+Books.prototype.toggleRead = function() {
+  this.read = (this.read) ? false : true;
 }
 
 // Extending the library project
@@ -21,25 +25,45 @@ const main = document.querySelector("main");
 
 function displayBook(book) {
   let bookContainer = document.createElement("div");
-  bookContainer.dataset.deleting = `${book.UUID}`;
-
+  
   let description = document.createElement("div");
   let delBtn = document.createElement("button"); // To be used with removeBook() function
   delBtn.classList.add("delete-book");
   delBtn.textContent = "Delete";
+  delBtn.dataset.deleting = `${book.UUID}`; // Attribute to be used for deleting and toggling read
   
   description.style.whiteSpace = "pre-line"; // Makes the browser css respect line breaks in the template literal
   description.textContent = `
   Title: ${book.title} 
   Author: ${book.author} 
   Pages: ${book.pages} 
-  Read: ${book.read}; 
+  Read: ${book.read}
   `;
 
+  // Adding read toggle button
+  const readBtn = document.createElement("button");
+  readBtn.textContent = (book.read) ? "Read" : "Not Read";
+  
   bookContainer.appendChild(description);
   bookContainer.appendChild(document.createElement("hr"));
+  bookContainer.appendChild(readBtn);
   bookContainer.appendChild(delBtn);
   main.appendChild(bookContainer);
+  
+  // Deleting a book using its button
+  delBtn.addEventListener("click", e => {
+    const deletingID = e.target.dataset.deleting;
+    myLibrary = myLibrary.filter(book => book.UUID !== deletingID);
+    console.table(myLibrary);
+    bookContainer.remove();
+
+  });
+  
+  // Toggle read button
+  readBtn.addEventListener("click", e => {
+    readBtn.textContent = (book.read) ? "Not Read" : "Read";
+    book.read = !(book.read);
+  });
 }
 
 function listBooks(arr) {
@@ -64,11 +88,17 @@ form.addEventListener("click", e => {
     if (data in myLibrary) return;
     
     // Adding the new form's data to the list of books (myLibrary)
-    myLibrary.push(new Books(data.title, data.author, data.pages, (!form.elements.read.checked)?false:true));
+    const book = new Books(
+      data.title,
+      data.author,
+      data.pages,
+      form.elements.read.checked
+    );
+    myLibrary.push(book);
     console.table(myLibrary);
 
     // Display the new book
-    displayBook(data);
+    displayBook(book);
     
   } else if (e.target.id === "cancelBtn") {
     dialog.close();
@@ -76,7 +106,6 @@ form.addEventListener("click", e => {
 });
 
 
-// Deleting a book using its button
 
 
 listBooks(myLibrary);
